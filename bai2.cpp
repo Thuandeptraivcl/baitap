@@ -2,24 +2,21 @@
 using namespace std;
 
 int main() {
-    int num1, num2;
-    cout << "Nhap so thu nhat: ";
-    cin >> num1;
-    cout << "Nhap so thu hai: ";
-    cin >> num2;
-
-    int tongCong = num1 + num2;
-    int hieuTru = num1 - num2;
-    int tichNhan = num1 * num2;
-    int thuongChia = num1 / num2;
-    int soDu = num1 % num2;
-
-    cout << "----- KET QUA -----" << endl;
-    cout << num1 << " + " << num2 << " = " << tongCong << endl;
-    cout << num1 << " - " << num2 << " = " << hieuTru << endl;
-    cout << num1 << " * " << num2 << " = " << tichNhan << endl;
-    cout << num1 << " / " << num2 << " = " << thuongChia << endl;
-    cout << num1 << " % " << num2 << " = " << soDu << endl;
-
+    double dtb;
+    cout << "Nhap diem trung binh: ";
+    cin >> dtb;
+    if (dtb < 0 || dtb > 10) {
+        cout << "Diem khong hop le" << endl;
+        return 0;
+    }
+    if (dtb >= 8.0) {
+        cout << "Xep loai: Gioi" << endl;
+    } else if (dtb >= 6.5) {
+        cout << "Xep loai: Kha" << endl;
+    } else if (dtb >= 5.0) {
+        cout << "Xep loai: Trung binh" << endl;
+    } else {
+        cout << "Xep loai: Yeu" << endl;
+    }
     return 0;
 }

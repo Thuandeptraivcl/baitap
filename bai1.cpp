@@ -1,24 +1,34 @@
 #include <iostream>
-#include <string>
 using namespace std;
-
 int main() {
-    int tuoi = 18;
-    int namSinh = 2007;
-    float chieuCao = 1.65;
-    double canNang = 52.5;
-    double luongThang = 149000000;
-    char xepLoai = 'A';
-    string ten = "Nguyen Van An";
-    bool trangThaiQuaMon = true;
-    cout << "Ten: " << ten << endl;
-    cout << "Tuoi: " << tuoi << endl;
-    cout << "Nam sinh: " << namSinh << endl;
-    cout << "Chieu cao: " << chieuCao << " m" << endl;
-    cout << "Can nang: " << canNang << " kg" << endl;
-    cout << "Xep loai: " << xepLoai << endl;
-    cout << "Trang thai qua mon: " << trangThaiQuaMon << endl;
-    cout << "Luong thang: " << luongThang << endl;
-
+    double a, b;
+    char op;
+    cout << "Nhap so thu nhat: ";
+    cin >> a;
+    cout << "Nhap phep toan: ";
+    cin >> op;
+    cout << "Nhap so thu hai: ";
+    cin >> b;
+    switch (op) {
+        case '+':
+            cout << "Ket qua: " << a << " + " << b << " = " << (a + b) << endl;
+            break;
+        case '-':
+            cout << "Ket qua: " << a << " - " << b << " = " << (a - b) << endl;
+            break;
+        case '*':
+            cout << "Ket qua: " << a << " * " << b << " = " << (a * b) << endl;
+            break;
+        case '/':
+            if (b == 0) {
+                cout << "Khong the chia cho 0" << endl;
+            } else {
+                cout << "Ket qua: " << a << " / " << b << " = " << (a / b) << endl;
+            }
+            break;
+        default:
+            cout << "Phep toan khong hop le" << endl;
+            break;
+    }
     return 0;
 }
