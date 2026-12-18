@@ -1,34 +1,41 @@
 #include <iostream>
+#include <vector>
+
 using namespace std;
 
 int main() {
-    int n;
-    cout << "Nhap n: ";
-    cin >> n;
-    if (n <= 0) {
-        cout << "n phai la so nguyen duong" << endl;
+    int m, n;
+    cout << "Nhap so hang m va so cot n: ";
+    cin >> m >> n;
+
+    if (m <= 0 || n <= 0) {
+        cout << "Kich thuoc ma tran khong hop le!\n";
         return 0;
     }
-    double x;
-    cout << "Nhap " << n << " so: ";
-    cin >> x;
-    double tong = x;
-    double maxVal = x;
-    double minVal = x;
-    for (int i = 2; i <= n; i++) {
-        cin >> x;
-        tong += x;
-        if (x > maxVal) {
-            maxVal = x;
-        }
-        if (x < minVal) {
-            minVal = x;
+    vector<vector<int>> a(m, vector<int>(n));
+
+    cout << "Nhap cac phan tu cua ma tran (" << m << "x" << n << "):\n";
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            cin >> a[i][j];
         }
     }
-    double trungBinh = tong / n;
-    cout << "Tong: " << tong << endl;
-    cout << "Trung binh: " << trungBinh << endl;
-    cout << "Lon nhat: " << maxVal << endl;
-    cout << "Nho nhat: " << minVal << endl;
+    cout << "\n--- Tong theo tung hang ---\n";
+    for (int i = 0; i < m; i++) {
+        long long sumRow = 0;
+        for (int j = 0; j < n; j++) {
+            sumRow += a[i][j];
+        }
+        cout << "Hang " << i << " (hoac hang thu " << i + 1 << "): " << sumRow << "\n";
+    }
+    cout << "\n--- Tong theo tung cot ---\n";
+    for (int j = 0; j < n; j++) {
+        long long sumCol = 0;
+        for (int i = 0; i < m; i++) {
+            sumCol += a[i][j];
+        }
+        cout << "Cot " << j << " (hoac cot thu " << j + 1 << "): " << sumCol << "\n";
+    }
+
     return 0;
 }
