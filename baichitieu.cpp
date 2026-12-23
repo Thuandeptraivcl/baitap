@@ -1,35 +1,38 @@
 #include <iostream>
-#include <string>
 using namespace std;
 
 int main() {
-    const int SO_NGAY = 7;
-    double chiTieu[SO_NGAY];
-    string tenNgay[SO_NGAY] = {"Thu 2", "Thu 3", "Thu 4", "Thu 5", "Thu 6", "Thu 7", "Chu nhat"};
+    const int SO_SV = 5;
+    double diem[SO_SV];
+    const double DIEM_THUONG = 0.5;
+    const double DIEM_DAU = 5.0;
 
-    cout << "Nhap chi tieu cho tung ngay trong tuan:" << endl;
-    for (int i = 0; i < SO_NGAY; i++) {
-        cout << tenNgay[i] << ": ";
-        cin >> chiTieu[i];
+    cout << "Nhap diem cho " << SO_SV << " sinh vien:" << endl;
+    for (int i = 0; i < SO_SV; i++) {
+        cout << "Sinh vien " << (i + 1) << ": ";
+        cin >> diem[i];
     }
 
-    double tongTuan = 0;
-    for (int i = 0; i < SO_NGAY; i++) {
-        tongTuan += chiTieu[i];
-    }
-    double trungBinh = tongTuan / SO_NGAY;
-
-    int viTriMax = 0, viTriMin = 0;
-    for (int i = 1; i < SO_NGAY; i++) {
-        if (chiTieu[i] > chiTieu[viTriMax]) viTriMax = i;
-        if (chiTieu[i] < chiTieu[viTriMin]) viTriMin = i;
+    // Duyet va sua truc tiep: cong diem thuong cho tung sinh vien
+    cout << "\n----- SAU KHI CONG " << DIEM_THUONG << " DIEM THUONG -----" << endl;
+    for (int i = 0; i < SO_SV; i++) {
+        diem[i] = diem[i] + DIEM_THUONG;
+        if (diem[i] > 10) diem[i] = 10;
+        cout << "Sinh vien " << (i + 1) << ": " << diem[i] << endl;
     }
 
-    cout << "\n----- BAO CAO CHI TIEU TUAN -----" << endl;
-    cout << "Tong chi tieu ca tuan: " << tongTuan << endl;
-    cout << "Trung binh moi ngay: " << trungBinh << endl;
-    cout << "Ngay chi tieu NHIEU NHAT: " << tenNgay[viTriMax] << " (" << chiTieu[viTriMax] << ")" << endl;
-    cout << "Ngay chi tieu IT NHAT: " << tenNgay[viTriMin] << " (" << chiTieu[viTriMin] << ")" << endl;
+    // Duyet va dem: xet dau/rot theo nguong
+    int soDau = 0;
+    cout << "\n----- KET QUA XET DUYET -----" << endl;
+    for (int i = 0; i < SO_SV; i++) {
+        if (diem[i] >= DIEM_DAU) {
+            cout << "Sinh vien " << (i + 1) << ": DAU" << endl;
+            soDau++;
+        } else {
+            cout << "Sinh vien " << (i + 1) << ": ROT" << endl;
+        }
+    }
 
+    cout << "\nTong so sinh vien dau mon: " << soDau << "/" << SO_SV << endl;
     return 0;
 }
